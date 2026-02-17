@@ -1,7 +1,7 @@
 import { Component, useState } from 'react';
 import './TelBook.css'
 
-const ContactList = ({ name,number,  filter, delet}) => {
+const ContactList = ({ name, number, filter, delet }) => {
     const filterList = () => {
         const lengthText = filter.length
         const listString = name.slice(0, lengthText)
@@ -35,6 +35,20 @@ export default class TelBook extends Component {
         number: '',
         filter: '',
     }
+
+    componentDidMount() {
+        const dataContacts = localStorage.getItem('contacts')
+
+        this.setState({
+            contacts: JSON.parse(dataContacts)
+        })
+    }
+
+    componentDidUpdate(prevProps, prevState) {
+  if (this.state.contacts !== prevState.contacts) {
+    localStorage.setItem('contacts', JSON.stringify(this.state.contacts))
+  }
+}
 
     handleChange = (e) => {
         const { name, value } = e.target
@@ -75,7 +89,6 @@ export default class TelBook extends Component {
         this.setState({
             contacts: newList
         })
-        console.log(newList)
     }
 
     render() {
@@ -119,7 +132,7 @@ export default class TelBook extends Component {
                 </div>
                 <ul className="tel-list">
                     {contacts.map((contact, index) => (
-                        <ContactList key={index} filter={filter} delet={this.isDelet} name={contact.name} number={contact.number}/>
+                        <ContactList key={index} filter={filter} delet={this.isDelet} name={contact.name} number={contact.number} />
                     ))}
                 </ul>
             </>
